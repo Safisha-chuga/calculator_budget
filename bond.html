@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bonds Investment Calculator</title>
+    <link rel="stylesheet" href="bond.css">
+    <link rel="stylesheet" href="landing.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <i class="fas fa-wallet"></i> FinanceGuide
+            </a>
+            <div class="nav-links">
+                <a href="landing.html" class="nav-item">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <a href="budget.html" class="nav-item">
+                    <i class="fas fa-calculator"></i> Budget Calculator
+                </a>
+                <a href="normal.html" class="nav-item active">
+                    <i class="fas fa-coins"></i> Daily Expenses
+                </a>
+                <a href="investment.html" class="nav-item">
+                    <i class="fas fa-chart-line"></i> Investment Calculator
+                </a>
+                <a href="learning.html" class="nav-item">
+                    <i class="fas fa-book"></i> Learning
+                </a>
+                <a href="Budget.html" class="nav-item cta">Get Started</a>
+                <a href="loan.html" class="nav-item active">
+                    <i class="fas fa-hand-holding-usd"></i> Loan
+                </a>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <h1>Bonds Investment Calculator</h1>
+        
+        <div class="input-section">
+            <label for="investment">Enter Investment Amount (Minimum TZS 1,000,000)</label>
+            <input 
+                type="number" 
+                id="investment" 
+                min="1000000" 
+                step="100000" 
+                placeholder="Enter amount (min: 1,000,000)"
+                required
+            >
+            <button onclick="calculateBondReturns()">Calculate Returns</button>
+            <div class="validation-message"></div>
+        </div>
+
+        <div class="results-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tenure</th>
+                        <th>2 Years</th>
+                        <th>5 Years</th>
+                        <th>7 Years</th>
+                        <th>10 Years</th>
+                        <th>15 Years</th>
+                        <th>20 Years</th>
+                        <th>25 Years</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Coupon Rate(%)</td>
+                        <td>12.5</td>
+                        <td>13</td>
+                        <td>9.48</td>
+                        <td>14</td>
+                        <td>14.5</td>
+                        <td>15.25</td>
+                        <td>15.75</td>
+                    </tr>
+                    <tr>
+                        <td>WAP Rate</td>
+                        <td>100.6156</td>
+                        <td>99.4822</td>
+                        <td>98.8503</td>
+                        <td>98.5978</td>
+                        <td>99.4678</td>
+                        <td>100.8544</td>
+                        <td>102.8804</td>
+                    </tr>
+                    <tr>
+                        <td>Amount at Maturity</td>
+                        <td id="maturity-2">0</td>
+                        <td id="maturity-5">0</td>
+                        <td id="maturity-7">0</td>
+                        <td id="maturity-10">0</td>
+                        <td id="maturity-15">0</td>
+                        <td id="maturity-20">0</td>
+                        <td id="maturity-25">0</td>
+                    </tr>
+                    <tr>
+                        <td>Investment Amount</td>
+                        <td id="investment-2">0</td>
+                        <td id="investment-5">0</td>
+                        <td id="investment-7">0</td>
+                        <td id="investment-10">0</td>
+                        <td id="investment-15">0</td>
+                        <td id="investment-20">0</td>
+                        <td id="investment-25">0</td>
+                    </tr>
+                    <tr>
+                        <td>Capital Gain</td>
+                        <td id="capital-2">0</td>
+                        <td id="capital-5">0</td>
+                        <td id="capital-7">0</td>
+                        <td id="capital-10">0</td>
+                        <td id="capital-15">0</td>
+                        <td id="capital-20">0</td>
+                        <td id="capital-25">0</td>
+                    </tr>
+                    <tr>
+                        <td>Yearly Coupon</td>
+                        <td id="coupon-2">0</td>
+                        <td id="coupon-5">0</td>
+                        <td id="coupon-7">0</td>
+                        <td id="coupon-10">0</td>
+                        <td id="coupon-15">0</td>
+                        <td id="coupon-20">0</td>
+                        <td id="coupon-25">0</td>
+                    </tr>
+                    <tr>
+                        <td>Total Coupon Amount</td>
+                        <td id="total-coupon-2">0</td>
+                        <td id="total-coupon-5">0</td>
+                        <td id="total-coupon-7">0</td>
+                        <td id="total-coupon-10">0</td>
+                        <td id="total-coupon-15">0</td>
+                        <td id="total-coupon-20">0</td>
+                        <td id="total-coupon-25">0</td>
+                    </tr>
+                    <tr>
+                        <td>Total Gain</td>
+                        <td id="total-gain-2">0</td>
+                        <td id="total-gain-5">0</td>
+                        <td id="total-gain-7">0</td>
+                        <td id="total-gain-10">0</td>
+                        <td id="total-gain-15">0</td>
+                        <td id="total-gain-20">0</td>
+                        <td id="total-gain-25">0</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="calculator-nav">
+        <h3><i class="fas fa-calculator"></i> Quick Access Calculators</h3>
+        <div class="calculator-links">
+            <a href="tbills.html" class="calc-link">
+                <i class="fas fa-file-invoice-dollar"></i>
+                <span>TBills Calculator</span>
+                <small>Calculate Treasury Bills returns (35-364 days)</small>
+            </a>
+    
+            <a href="bond.html" class="calc-link">
+                <i class="fas fa-landmark"></i>
+                <span>Government Bonds</span>
+                <small>Calculate Government Bonds returns (2-25 years)</small>
+            </a>
+    
+            <a href="compound-interest.html" class="calc-link">
+                <i class="fas fa-chart-line"></i>
+                <span>Compound Interest</span>
+                <small>Calculate investment growth over time</small>
+            </a>
+    
+            <a href="fixed-deposit.html" class="calc-link">
+                <i class="fas fa-university"></i>
+                <span>Fixed Deposit</span>
+                <small>Calculate bank FD returns</small>
+            </a>
+    
+            <a href="m-wekeza.html" class="calc-link">
+                <i class="fas fa-mobile-alt"></i>
+                <span>M-Wekeza</span>
+                <small>Mobile investment returns calculator</small>
+            </a>
+    
+            <a href="market-watch.html" class="calc-link">
+                <i class="fas fa-gavel"></i>
+                <span>Market Watch</span>
+                <small>View latest rates and auction results</small>
+            </a>
+        </div>
+    </div>
+
+
+
+<script>
+    // Constants for calculations
+    const BOND_DATA = {
+        '2': { couponRate: 12.5, wapRate: 100.6156 },
+        '5': { couponRate: 13.0, wapRate: 99.4822 },
+        '7': { couponRate: 9.48, wapRate: 98.8503 },
+        '10': { couponRate: 14.0, wapRate: 98.5978 },
+        '15': { couponRate: 14.5, wapRate: 99.4678 },
+        '20': { couponRate: 15.25, wapRate: 100.8544 },
+        '25': { couponRate: 15.75, wapRate: 102.8804 }
+    };
+
+    function formatCurrency(amount) {
+        return new Intl.NumberFormat('en-TZ', {
+            style: 'currency',
+            currency: 'TZS',
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        }).format(amount);
+    }
+
+    function validateBondAmount() {
+        const investment = parseFloat(document.getElementById('investment').value);
+        const MIN_BOND_AMOUNT = 1000000;
+
+        if (!investment || investment < MIN_BOND_AMOUNT) {
+            alert(`Minimum investment amount for Treasury Bonds is TZS ${MIN_BOND_AMOUNT.toLocaleString()}`);
+            return false;
+        }
+        return true;
+    }
+
+    function calculateBondReturns() {
+        if (!validateBondAmount()) {
+            return;
+        }
+
+        const investment = parseFloat(document.getElementById('investment').value);
+
+        Object.keys(BOND_DATA).forEach(years => {
+            const { couponRate, wapRate } = BOND_DATA[years];
+            
+            // Calculate face value (Amount at Maturity)
+            const faceValue = (investment * 100) / wapRate;
+            
+            // Calculate capital gain/loss
+            const capitalGain = faceValue - investment;
+            
+            // Calculate yearly coupon payment
+            const yearlyCoupon = (faceValue * couponRate) / 100;
+            
+            // Calculate total coupon amount
+            const totalCoupon = yearlyCoupon * years;
+            
+            // Calculate total gain (Total Coupon + Capital Gain)
+            const totalGain = totalCoupon + capitalGain;
+
+            // Update DOM elements
+            document.getElementById(`maturity-${years}`).textContent = formatCurrency(faceValue);
+            document.getElementById(`investment-${years}`).textContent = formatCurrency(investment);
+            document.getElementById(`capital-${years}`).textContent = formatCurrency(capitalGain);
+            document.getElementById(`coupon-${years}`).textContent = formatCurrency(yearlyCoupon);
+            document.getElementById(`total-coupon-${years}`).textContent = formatCurrency(totalCoupon);
+            document.getElementById(`total-gain-${years}`).textContent = formatCurrency(totalGain);
+
+            // Add color coding for positive/negative values
+            const capitalGainElement = document.getElementById(`capital-${years}`);
+            capitalGainElement.style.color = capitalGain >= 0 ? '#28a745' : '#dc3545';
+        });
+    }
+
+    // Add input event listener for real-time validation
+    document.getElementById('investment').addEventListener('input', function() {
+        const MIN_BOND_AMOUNT = 500000;
+        const validationMessage = document.querySelector('.validation-message');
+        
+        if (this.value && this.value < MIN_BOND_AMOUNT) {
+            validationMessage.style.display = 'block';
+            validationMessage.textContent = `Minimum investment amount is TZS ${MIN_BOND_AMOUNT.toLocaleString()}`;
+        } else {
+            validationMessage.style.display = 'none';
+        }
+    });
+</script>
+</body>
+</body>
+</html>

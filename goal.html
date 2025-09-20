@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Goals | FinanceGuide</title>
+    <link rel="stylesheet" href="goal.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="goals-card">
+            <h1><i class="fas fa-bullseye"></i> Set Financial Goal</h1>
+            
+            <form id="goalForm" class="goal-form">
+                <div class="form-group">
+                    <label for="goalName">Goal Name</label>
+                    <input type="text" id="goalName" placeholder="e.g., Buy a House, New Car" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="targetAmount">Target Amount (TZS)</label>
+                    <div class="input-with-icon">
+                        <span class="currency">TZS</span>
+                        <input type="number" id="targetAmount" min="0" step="1000" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="timeframe">Timeframe (Months)</label>
+                    <input type="number" id="timeframe" min="1" max="120" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="initialSavings">Initial Savings (Optional)</label>
+                    <div class="input-with-icon">
+                        <span class="currency">TZS</span>
+                        <input type="number" id="initialSavings" min="0" step="1000" value="0">
+                    </div>
+                </div>
+
+                <button type="submit" class="calculate-btn">
+                    <i class="fas fa-calculator"></i> Calculate Plan
+                </button>
+            </form>
+
+            <div id="resultCard" class="result-card" style="display: none;">
+                <h2>Your Savings Plan</h2>
+                <div class="result-grid">
+                    <div class="result-item">
+                        <span class="label">Monthly Savings Needed</span>
+                        <span id="monthlySavings" class="value">TZS 0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="label">Total Goal Amount</span>
+                        <span id="totalAmount" class="value">TZS 0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="label">Timeframe</span>
+                        <span id="timeframeDisplay" class="value">0 months</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="label">Progress</span>
+                        <div class="progress-bar">
+                            <div id="progressFill" class="progress-fill"></div>
+                        </div>
+                    </div>
+                </div>
+                <button id="saveGoal" class="save-btn">
+                    <i class="fas fa-save"></i> Save Goal
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="goal.js"></script>
+</body>
+</html>

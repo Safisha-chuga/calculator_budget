@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TBills Investment Calculator</title>
+    <link rel="stylesheet" href="tbills.css">
+    <link rel="stylesheet" href="landing.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <i class="fas fa-wallet"></i> FinanceGuide
+            </a>
+            <div class="nav-links">
+                <a href="landing.html" class="nav-item">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <a href="budget.html" class="nav-item">
+                    <i class="fas fa-calculator"></i> Budget
+                </a>
+                <a href="normal.html" class="nav-item">
+                    <i class="fas fa-coins"></i> Expenses
+                </a>
+                <a href="loan.html" class="nav-item active">
+                    <i class="fas fa-hand-holding-usd"></i> Loan
+                </a>
+                <a href="investment.html" class="nav-item">
+                    <i class="fas fa-chart-line"></i> Investment
+                </a>
+                <a href="learning.html" class="nav-item">
+                    <i class="fas fa-book"></i> Learning
+                </a>
+            </div>
+        </div>
+    </nav>
+
+
+
+    <div class="container">
+        <h1>TBills Investment Calculator</h1>
+        
+        <div class="input-section">
+            <label for="investment">Enter Investment Amount (Minimum TZS 500,000)</label>
+            <input 
+                type="number" 
+                id="investment" 
+                min="500000" 
+                step="100000" 
+                placeholder="Enter amount (min: 500,000)"
+                required
+            >
+            <button onclick="calculateReturns()">Calculate Returns</button>
+            <div class="validation-message"></div>
+        </div>
+
+        <div class="results-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tenure</th>
+                        <th>35 Days</th>
+                        <th>91 Days</th>
+                        <th>182 Days</th>
+                        <th>364 Days</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>WAP Rate</td>
+                        <td>99.3806</td>
+                        <td>98.1645</td>
+                        <td>95.9458</td>
+                        <td>91.8361</td>
+                    </tr>
+                    <tr>
+                        <td>Maturity Amount</td>
+                        <td id="maturity-35">0</td>
+                        <td id="maturity-91">0</td>
+                        <td id="maturity-182">0</td>
+                        <td id="maturity-364">0</td>
+                    </tr>
+                    <tr>
+                        <td>Investment Amount</td>
+                        <td id="investment-35">0</td>
+                        <td id="investment-91">0</td>
+                        <td id="investment-182">0</td>
+                        <td id="investment-364">0</td>
+                    </tr>
+                    <tr>
+                        <td>Gross Gain</td>
+                        <td id="gross-35">0</td>
+                        <td id="gross-91">0</td>
+                        <td id="gross-182">0</td>
+                        <td id="gross-364">0</td>
+                    </tr>
+                    <tr>
+                        <td>Withholding Tax (10%)</td>
+                        <td id="tax-35">0</td>
+                        <td id="tax-91">0</td>
+                        <td id="tax-182">0</td>
+                        <td id="tax-364">0</td>
+                    </tr>
+                    <tr>
+                        <td>Net Gain</td>
+                        <td id="net-35">0</td>
+                        <td id="net-91">0</td>
+                        <td id="net-182">0</td>
+                        <td id="net-364">0</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="calculator-nav">
+        <h3><i class="fas fa-calculator"></i> Quick Access Calculators</h3>
+        <div class="calculator-links">
+            <a href="tbills.html" class="calc-link">
+                <i class="fas fa-file-invoice-dollar"></i>
+                <span>TBills Calculator</span>
+                <small>Calculate Treasury Bills returns (35-364 days)</small>
+            </a>
+    
+            <a href="bond.html" class="calc-link">
+                <i class="fas fa-landmark"></i>
+                <span>Government Bonds</span>
+                <small>Calculate Government Bonds returns (2-25 years)</small>
+            </a>
+    
+            <a href="compound-interest.html" class="calc-link">
+                <i class="fas fa-chart-line"></i>
+                <span>Compound Interest</span>
+                <small>Calculate investment growth over time</small>
+            </a>
+    
+            <a href="fixed-deposit.html" class="calc-link">
+                <i class="fas fa-university"></i>
+                <span>Fixed Deposit</span>
+                <small>Calculate bank FD returns</small>
+            </a>
+    
+            <a href="m-wekeza.html" class="calc-link">
+                <i class="fas fa-mobile-alt"></i>
+                <span>M-Wekeza</span>
+                <small>Mobile investment returns calculator</small>
+            </a>
+    
+            <a href="market-watch.html" class="calc-link">
+                <i class="fas fa-gavel"></i>
+                <span>Market Watch</span>
+                <small>View latest rates and auction results</small>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Constants
+        const MIN_INVESTMENT = 500000;
+        const TAX_RATE = 0.10;
+        const WAP_RATES = {
+            '35': 99.3806,
+            '91': 98.1645,
+            '182': 95.9458,
+            '364': 91.8361
+        };
+
+        // Validation
+        function validateInvestment(amount) {
+            if (!amount || amount < MIN_INVESTMENT) {
+                showError(`Minimum investment amount is TZS ${MIN_INVESTMENT.toLocaleString()}`);
+                return false;
+            }
+            return true;
+        }
+
+        function showError(message) {
+            const validationDiv = document.querySelector('.validation-message');
+            validationDiv.textContent = message;
+            validationDiv.style.display = 'block';
+        }
+
+        // Formatting
+        function formatCurrency(amount) {
+            return new Intl.NumberFormat('en-TZ', {
+                style: 'currency',
+                currency: 'TZS',
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }).format(amount);
+        }
+
+        // Calculations
+        function calculateMaturityAmount(investment, wapRate) {
+            return (investment * 100) / wapRate;
+        }
+
+        function calculateReturns() {
+            const investment = parseFloat(document.getElementById('investment').value);
+            
+            if (!validateInvestment(investment)) {
+                return;
+            }
+
+            document.querySelector('.validation-message').style.display = 'none';
+
+            Object.entries(WAP_RATES).forEach(([days, wapRate]) => {
+                const maturityAmount = calculateMaturityAmount(investment, wapRate);
+                const grossGain = maturityAmount - investment;
+                const tax = grossGain * TAX_RATE;
+                const netGain = grossGain - tax;
+
+                // Update results
+                updateResults(days, {
+                    maturity: maturityAmount,
+                    investment: investment,
+                    gross: grossGain,
+                    tax: tax,
+                    net: netGain
+                });
+            });
+        }
+
+        function updateResults(days, values) {
+            document.getElementById(`maturity-${days}`).textContent = formatCurrency(values.maturity);
+            document.getElementById(`investment-${days}`).textContent = formatCurrency(values.investment);
+            document.getElementById(`gross-${days}`).textContent = formatCurrency(values.gross);
+            document.getElementById(`tax-${days}`).textContent = formatCurrency(values.tax);
+            document.getElementById(`net-${days}`).textContent = formatCurrency(values.net);
+        }
+    </script>
+</body>
+</html>

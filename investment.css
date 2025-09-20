@@ -1,0 +1,125 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e4e9f0 100%);
+    min-height: 100vh;
+    padding: 2rem;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+h1 {
+    color: #2c3e50;
+    text-align: center;
+    margin-bottom: 0.5rem;
+}
+
+.subtitle {
+    text-align: center;
+    color: #6c757d;
+    margin-bottom: 3rem;
+}
+
+.calculator-category {
+    margin-bottom: 3rem;
+}
+
+.calculator-category h2 {
+    color: #34495e;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #3498db;
+}
+
+.calculator-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.calculator-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.calculator-card:hover {
+    transform: translateY(-5px);
+}
+
+.calculator-card h3 {
+    color: #2c3e50;
+    margin-bottom: 1rem;
+}
+
+.calculator-card p {
+    color: #6c757d;
+    margin-bottom: 1rem;
+    flex-grow: 1;
+}
+
+.calculator-card .interest {
+    color: #27ae60;
+    font-weight: 500;
+    margin-bottom: 1rem;
+}
+
+.calculator-card button {
+    background: #3498db;
+    color: white;
+    border: none;
+    padding: 0.75rem;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.calculator-card button:hover {
+    background: #2980b9;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    body {
+        padding: 1rem;
+    }
+
+    .calculator-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .calculator-card {
+        padding: 1.25rem;
+    }
+}
+
+/* Category-specific colors */
+.calculator-category:nth-child(1) .calculator-card button {
+    background: #3498db;
+}
+
+.calculator-category:nth-child(2) .calculator-card button {
+    background: #2ecc71;
+}
+
+.calculator-category:nth-child(3) .calculator-card button {
+    background: #9b59b6;
+}
+
+.calculator-category:nth-child(4) .calculator-card button {
+    background: #e67e22;
+}

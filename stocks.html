@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8">
+  <title>Stock Calculator - Tanzania</title>
+  <!-- <link rel="stylesheet" href="landing.css"> -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #e3f2fd;
+      padding: 20px;
+    }
+    h2 {
+      color: #0d47a1;
+    }
+    .calculator {
+      background-color: #ffffff;
+      padding: 20px;
+      border-radius: 10px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      background-color: #0d47a1;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .output {
+      margin-top: 20px;
+      font-size: 16px;
+    }
+    /* Navigation Styles */
+.navbar {
+    background: white;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    text-decoration: none;
+    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+}
+
+.nav-item {
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.nav-item i {
+    font-size: 1.1rem;
+}
+
+.nav-item:hover {
+    color: var(--primary-color);
+    background: rgba(37, 99, 235, 0.1);
+}
+
+.nav-item.active {
+    color: var(--primary-color);
+    background: rgba(37, 99, 235, 0.1);
+}
+
+/* Responsive Navigation */
+@media (max-width: 768px) {
+    .nav-container {
+        flex-direction: column;
+        padding: 1rem;
+    }
+
+    .nav-logo {
+        margin-bottom: 1rem;
+    }
+
+    .nav-links {
+        flex-direction: column;
+        width: 100%;
+        gap: 0.5rem;
+    }
+
+    .nav-item {
+        width: 100%;
+        text-align: center;
+        padding: 0.75rem;
+    }
+}
+
+/* Adjust existing container spacing */
+.container {
+    margin-top: 2rem;
+}
+  </style>
+</head>
+
+        <!-- Navigation Bar -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="index.html" class="nav-logo">
+                    <i class="fas fa-wallet"></i> FinanceGuide
+                </a>
+                <div class="nav-links">
+                    <a href="landing.html" class="nav-item">
+                        <i class="fas fa-home"></i> Home
+                    </a>
+                    <a href="budget.html" class="nav-item">
+                        <i class="fas fa-calculator"></i> Budget Calculator
+                    </a>
+                    <a href="normal.html" class="nav-item active">
+                        <i class="fas fa-coins"></i> Daily Expenses
+                    </a>
+                    <a href="investment.html" class="nav-item">
+                        <i class="fas fa-chart-line"></i> Investment Calculator
+                    </a>
+                    <a href="learning.html" class="nav-item">
+                        <i class="fas fa-book"></i> Learning
+                    </a>
+                    <a href="Budget.html" class="nav-item cta">Get Started</a>
+                    <a href="loan.html" class="nav-item active">
+                        <i class="fas fa-hand-holding-usd"></i> Loan
+                    </a>
+                </div>
+            </div>
+        </nav>
+  <h2>Stock Calculator ya Mtanzania</h2>
+  <div class="calculator">
+    <label>Bei ya Kununua Hisa (TZS):</label>
+    <input type="number" id="buyPrice" placeholder="mfano: 800">
+    
+    <label>Bei ya Kuuza Hisa (TZS):</label>
+    <input type="number" id="sellPrice" placeholder="mfano: 820">
+    
+    <label>Idadi ya Hisa:</label>
+    <input type="number" id="shares" placeholder="mfano: 100">
+    
+    <label>Ada ya Dalali (kama asilimia):</label>
+    <input type="number" id="brokerFee" placeholder="mfano: 1.5">
+
+    <button onclick="calculate()">Hesabu Faida/Hasara</button>
+
+    <div class="output" id="result"></div>
+  </div>
+
+  <script>
+    function calculate() {
+      const buyPrice = parseFloat(document.getElementById('buyPrice').value);
+      const sellPrice = parseFloat(document.getElementById('sellPrice').value);
+      const shares = parseFloat(document.getElementById('shares').value);
+      const brokerFeePercent = parseFloat(document.getElementById('brokerFee').value);
+
+      const totalBuy = buyPrice * shares;
+      const totalSell = sellPrice * shares;
+
+      const brokerFeeBuy = totalBuy * (brokerFeePercent / 100);
+      const brokerFeeSell = totalSell * (brokerFeePercent / 100);
+
+      const netBuy = totalBuy + brokerFeeBuy;
+      const netSell = totalSell - brokerFeeSell;
+
+      const profit = netSell - netBuy;
+
+      let message = `
+        Gharama Halisi ya Kununua: TZS ${netBuy.toFixed(2)}<br>
+        Mapato Halisi ya Kuuza: TZS ${netSell.toFixed(2)}<br>
+        <strong>${profit >= 0 ? 'Faida' : 'Hasara'}: TZS ${profit.toFixed(2)}</strong>
+      `;
+      document.getElementById('result').innerHTML = message;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Monthly Budget Guide</title>
+  <link rel="stylesheet" href="Budget.css">
+  <link rel="stylesheet" href="landing.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+        <!-- Navigation Bar -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="index.html" class="nav-logo">
+                    <i class="fas fa-wallet"></i> FinanceGuide
+                </a>
+                <div class="nav-links">
+                    <a href="landing.html" class="nav-item">
+                        <i class="fas fa-home"></i> Home
+                    </a>
+                    <a href="budget.html" class="nav-item">
+                        <i class="fas fa-calculator"></i> Budget Calculator
+                    </a>
+                    <a href="normal.html" class="nav-item active">
+                        <i class="fas fa-coins"></i> Daily Expenses
+                    </a>
+                    <a href="investment.html" class="nav-item">
+                        <i class="fas fa-chart-line"></i> Investment Calculator
+                    </a>
+                    <a href="learning.html" class="nav-item">
+                        <i class="fas fa-book"></i> Learning
+                    </a>
+                    <a href="Budget.html" class="nav-item cta">Get Started</a>
+                    <a href="loan.html" class="nav-item active">
+                        <i class="fas fa-hand-holding-usd"></i> Loan
+                    </a>
+                </div>
+            </div>
+        </nav>
+  <div class="container">
+    <h1>Monthly Budget Guide</h1>
+    
+    <p>Welcome to the Monthly Budget Guide! This tool helps you create a budget based on your income and preferred budgeting mode.</p>
+    <div class="mode-selection">
+      <h2>Select Your Budget Mode</h2>
+      <div class="mode-cards">
+        <div class="mode-card" data-mode="christian">
+            <h3>Christianity Mode</h3>
+            <p>Biblical-based budgeting:</p>
+            <ul>
+                <li>Tithe (10%)</li>
+                <li>Offering (5%)</li>
+                <li>Savings (30%)</li>
+                <li>Basic Needs (40%)</li>
+                <li>Emergency (10%)</li>
+                <li>Others (5%)</li>
+            </ul>
+            <input type="radio" name="budget_format" value="christian" checked>
+        </div>
+    
+        <div class="mode-card" data-mode="civilian">
+            <h3>Civilian Mode</h3>
+            <p>Standard budgeting:</p>
+            <ul>
+                <li>Basic Needs (50%)</li>
+                <li>Savings (30%)</li>
+                <li>Personal Goals (20%)</li>
+            </ul>
+            <input type="radio" name="budget_format" value="civilian">
+        </div>
+    </div>
+    <div class="income-section">
+      <label>Enter Your Monthly Income (TZS):</label>
+      <input type="number" id="income" placeholder="Enter income">
+      <button onclick="generateBudget()">Generate Budget</button>
+    </div>
+
+    <div id="result"></div>
+  </div>
+
+          <!-- Step 3: Basic Needs Breakdown -->
+          <div class="budget-step" id="step3" style="display: none;">
+            <h2>Basic Needs Breakdown</h2>
+            <div class="needs-calculator">
+                <div class="allocation-info">
+                    <h3>Available for Basic Needs: <span id="basicNeedsTotal">TZS 0</span></h3>
+                    <p>Recommended allocation for your essential expenses</p>
+                </div>
+
+                <div class="needs-grid">
+                    <div class="need-item">
+                        <label>Housing (Rent/Mortgage)</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-home"></i>
+                            <input type="number" id="housing" placeholder="Enter amount">
+                        </div>
+                        <div class="recommendation">Recommended: 40%</div>
+                    </div>
+
+                    <div class="need-item">
+                        <label>Utilities</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-bolt"></i>
+                            <input type="number" id="utilities" placeholder="Enter amount">
+                        </div>
+                        <div class="recommendation">Recommended: 15%</div>
+                    </div>
+                    
+                    <div class="need-item">
+                        <label>Food & Groceries</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-shopping-basket"></i>
+                            <input type="number" id="food" placeholder="Enter amount">
+                        </div>
+                        <div class="recommendation">Recommended: 25%</div>
+                    </div>
+
+                    <div class="need-item">
+                        <label>Transportation</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-bus"></i>
+                            <input type="number" id="transport" placeholder="Enter amount">
+                        </div>
+                        <div class="recommendation">Recommended: 15%</div>
+                    </div>
+
+                    <div class="need-item">
+                        <label>Healthcare</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-heartbeat"></i>
+                            <input type="number" id="healthcare" placeholder="Enter amount">
+                        </div>
+                        <div class="recommendation">Recommended: 5%</div>
+                    </div>
+                </div>
+
+                <div class="budget-summary">
+                    <div class="summary-item">
+                        <span>Total Allocated:</span>
+                        <span id="totalAllocated">TZS 0</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Remaining:</span>
+                        <span id="remaining">TZS 0</span>
+                    </div>
+                </div>
+                
+
+                <div class="button-group">
+                    <button onclick="prevStep()" class="back-btn"><i class="fas fa-arrow-left"></i> Back</button>
+                    <button onclick="reviewBudget()" class="next-btn">Review Budget <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <button onclick="generateFullReport()" class="btn-generate-report">
+            Generate Full Report
+        </button>
+
+<!-- Step 4: Review -->
+<div class="budget-step" id="step4" style="display: none;">
+    <h2>Budget Review</h2>
+    <div id="budgetSummary" class="budget-review"></div>
+    <div class="action-buttons">
+        <button onclick="saveBudget()" class="save-btn"><i class="fas fa-save"></i> Save Budget</button>
+        <button onclick="shareBudget()" class="share-btn"><i class="fas fa-share-alt"></i> Share</button>
+        <button onclick="downloadPDF()" class="download-btn"><i class="fas fa-file-pdf"></i> Download PDF</button>
+    </div>
+</div>
+</div>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

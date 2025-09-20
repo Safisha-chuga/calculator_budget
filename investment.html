@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <!-- Character Set and Viewport -->
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        <!-- Primary Meta Tags -->
+        <title>Investment Calculator Hub | FinanceGuide</title>
+        <meta name="description" content="Calculate returns on various investments including bonds, treasury bills, fixed deposits and more">
+        <meta name="keywords" content="investment calculator, TBills, bonds, fixed deposit, Tanzania investments">
+        
+        <!-- Theme Color for Browser -->
+        <meta name="theme-color" content="#2563eb">
+        
+        <!-- Favicon -->
+        <link rel="icon" type="image/png" href="assets/images/favicon.png">
+        <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+        
+        <!-- Stylesheets -->
+        <link rel="stylesheet" href="landing.css">
+        <link rel="stylesheet" href="investment.css">
+        
+        <!-- Font Awesome Icons -->
+        <link 
+            rel="stylesheet" 
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+            integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg=="
+            crossorigin="anonymous"
+            referrerpolicy="no-referrer"
+        >
+    </head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <i class="fas fa-wallet"></i> FinanceGuide
+            </a>
+            <div class="nav-links">
+                <a href="landing.html" class="nav-item">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <a href="budget.html" class="nav-item">
+                    <i class="fas fa-calculator"></i> Budget Calculator
+                </a>
+                <a href="normal.html" class="nav-item active">
+                    <i class="fas fa-coins"></i> Daily Expenses
+                </a>
+                <a href="investment.html" class="nav-item">
+                    <i class="fas fa-chart-line"></i> Investment Calculator
+                </a>
+                <a href="learning.html" class="nav-item">
+                    <i class="fas fa-book"></i> Learning
+                </a>
+                <a href="Budget.html" class="nav-item cta">Get Started</a>
+                <a href="loan.html" class="nav-item active">
+                    <i class="fas fa-hand-holding-usd"></i> Loan
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Header Section -->
+        <header class="page-header">
+            <h1>Investment Calculator Hub</h1>
+            <p class="subtitle">Choose your preferred investment calculator</p>
+        </header>
+
+        <!-- Calculator Grid -->
+        <div class="calculator-grid">
+            <!-- Government Securities Section -->
+            <section class="calculator-category">
+                <h2><i class="fas fa-landmark"></i> Government Securities</h2>
+                <div class="calculator-cards">
+                    <a href="tbills.html" class="calculator-card">
+                        <h3>Treasury Bills</h3>
+                        <p>Short-term government securities (35-364 days)</p>
+                        <span class="interest">Current Rate: 5-15% p.a</span>
+                        <button class="calc-button">Calculate TBills</button>
+                    </a>
+                    <a href="bond.html" class="calculator-card">
+                        <h3>Government Bonds</h3>
+                        <p>Long-term government securities (2-25 years)</p>
+                        <span class="interest">Current Rate: 9-16% p.a</span>
+                        <button class="calc-button">Calculate Bonds</button>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Bank Products Section -->
+            <section class="calculator-category">
+                <h2><i class="fas fa-university"></i> Bank Products</h2>
+                <div class="calculator-cards">
+                    <a href="fixed-deposit.html" class="calculator-card">
+                        <h3>Fixed Deposit</h3>
+                        <p>Term deposits with banks</p>
+                        <span class="interest">Rate: 3-8% p.a</span>
+                        <button class="calc-button">Calculate FD Returns</button>
+                    </a>
+                    <a href="compound-interest.html" class="calculator-card">
+                        <h3>Compound Interest</h3>
+                        <p>Calculate compound interest growth</p>
+                        <span class="interest">Custom rates</span>
+                        <button class="calc-button">Calculate Growth</button>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Mobile & Digital Section -->
+            <section class="calculator-category">
+                <h2><i class="fas fa-mobile-alt"></i> Mobile & Digital Investment</h2>
+                <div class="calculator-cards">
+                    <a href="m-wekeza.html" class="calculator-card">
+                        <h3>M-Wekeza</h3>
+                        <p>Mobile-based investment platform</p>
+                        <span class="interest">Rate: 4-7% p.a</span>
+                        <button class="calc-button">Calculate M-Wekeza</button>
+                    </a>
+                    <a href="utt-aims.html" class="calculator-card">
+                        <h3>UTT AMIS</h3>
+                        <p>Unit trust investments</p>
+                        <span class="interest">Historical returns: 8-12%</span>
+                        <button class="calc-button">Calculate Returns</button>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Alternative Investments Section -->
+            <section class="calculator-category">
+                <h2><i class="fas fa-chart-line"></i> Alternative Investments</h2>
+                <div class="calculator-cards">
+                    <a href="stocks.html" class="calculator-card">
+                        <h3>Stock Market</h3>
+                        <p>DSE stock return calculator</p>
+                        <span class="interest">Variable returns</span>
+                        <button class="calc-button">Estimate Returns</button>
+                    </a>
+                    <a href="agriculture.html" class="calculator-card">
+                        <h3>Agriculture Investment</h3>
+                        <p>Agricultural project returns</p>
+                        <span class="interest">Project-based returns</span>
+                        <button class="calc-button">Calculate ROI</button>
+                    </a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="investment.js"></script>
+</body>
+</html>
